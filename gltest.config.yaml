@@ -1,0 +1,7 @@
+# gltest network configuration. Integration evidence for this project is
+# the live Studionet run in tests/integration/test_studionet.mjs
+# (npm run test:integration), which deploys fresh and exercises real
+# consensus; gltest's own integration runner targets a local Studio.
+network: studionet
+rpc_url: https://studio.genlayer.com/api
+chain_id: 61999

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riddle Rush — a live riddle arena judged by meaning</title>
+<meta name="description" content="Host a riddle with a GEN prize pot. Players answer in free text; GenLayer validators and an LLM judge every guess by meaning under consensus. First correct answer takes the pot.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="Riddle Rush logo" width="72" height="72">
+  <div>
+    <h1>Riddle Rush</h1>
+    <p>A live riddle arena judged by <em>meaning</em>, not spelling.
+    A host seeds a prize pot and writes, in plain language, what counts
+    as a correct answer. Players answer in free text for a small entry
+    fee; GenLayer validators and an LLM judge each guess under
+    consensus — <strong>CORRECT</strong> or <strong>INCORRECT</strong>.
+    Wrong fees grow the pot. The first correct answer takes it all,
+    instantly. Nobody solves it? Every fee comes back and the host
+    reclaims the seed. No admin backdoor.</p>
+    <p class="muted" id="status">Loading…</p>
+    <p class="muted">
+      <a href="https://explorer-studio.genlayer.com/address/0xA4Dae3C9818bC1e8F8E06f657D331545E267299F" target="_blank" rel="noopener">Contract on Studionet explorer</a> ·
+      <a href="https://github.com/pangtat40/riddle-rush-app" target="_blank" rel="noopener">Source on GitHub</a>
+    </p>
+  </div>
+</header>
+
+<section class="card">
+  <h2>1 · Demo wallet (writes only)</h2>
+  <p>Browsing rounds below is read-only and needs no wallet. To play,
+  create a clearly-labelled <strong>demo wallet</strong>: a throwaway
+  account generated in your browser, funded by Studionet's simulation
+  faucet. It holds no real value — never send real funds to it.</p>
+  <div class="row">
+    <button id="btn-wallet">Create demo wallet</button>
+    <button id="btn-fund">Fund from Studionet faucet</button>
+    <span>Balance: <strong id="wallet-balance">—</strong></span>
+  </div>
+  <p class="muted" id="wallet-status">No demo wallet yet.</p>
+</section>
+
+<section>
+  <div class="row spread">
+    <h2>2 · Riddle rounds (live contract reads)</h2>
+    <button id="btn-refresh">Refresh</button>
+  </div>
+  <div id="rounds"></div>
+</section>
+
+<section class="card">
+  <h2>3 · Host a round</h2>
+  <form id="create-form">
+    <label>Title <input name="title" required maxlength="120" value="Keys and space"></label>
+    <label>Riddle <textarea name="question" required rows="2">I have keys but open no locks. I have space but no room. You can enter, but you cannot go inside. What am I?</textarea></label>
+    <label>What counts as correct (the judge follows this exactly)
+      <textarea name="criteria" required rows="4">CORRECT when the answer names a computer keyboard, in any language, with synonyms, articles, extra words, and spelling variants allowed. A piano, a typewriter, or a map is INCORRECT. More than one distinct guess in a single answer is INCORRECT.</textarea></label>
+    <div class="grid">
+      <label>Prize seed (GEN) <input name="seed" type="number" step="0.1" min="0.1" value="2"></label>
+      <label>Entry fee / guess (GEN) <input name="fee" type="number" step="0.01" min="0.01" value="0.1"></label>
+      <label>Duration (seconds) <input name="duration" type="number" min="60" value="86400"></label>
+    </div>
+    <button type="submit">Create + fund round (transaction)</button>
+  </form>
+  <p class="muted">Then answer from a <em>different</em> wallet (the host
+  cannot guess in their own round) and press “⚖ Judge” on the guess —
+  validators run the LLM and the verdict lands on the guess card.</p>
+</section>
+
+<section class="card">
+  <h2>Transaction log</h2>
+  <p class="muted">Writes show submitted → pending (consensus) →
+  finalized/failed. Reads never appear here.</p>
+  <div id="txlog"></div>
+</section>
+
+<footer class="muted">
+  Riddle Rush Intelligent Contract on GenLayer Studionet (chain 61999).
+  Judgment happens inside consensus via <code>gl.vm.run_nondet_unsafe</code>
+  with a closed verdict set; all host/player text is fenced as untrusted.
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

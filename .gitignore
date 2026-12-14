@@ -1,0 +1,8 @@
+node_modules/
+*.log
+*.mp4
+assets/frames/
+assets/audio/
+assets/durations.json
+__pycache__/
+.venv/
